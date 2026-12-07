@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>功德院 · 电子木鱼</title>
+<meta name="description" content="一敲一功德。轻触木鱼，攒下今日功德，看看自己的境界与功德印。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230b0806'/%3E%3Cpath d='M32 11c13 0 22 9.5 22 21 0 11.5-9 18.5-22 18.5S10 43.5 10 32c0-11.5 9-21 22-21z' fill='%23b23c2a'/%3E%3Cpath d='M32 11c13 0 22 9.5 22 21 0 2.2-.3 4.3-1 6.2C48 26 41 18 32 18s-16 8-21 20c-.7-1.9-1-4-1-6.2 0-11.5 9-21 22-21z' fill='%23d9b463'/%3E%3Crect x='13' y='30.5' width='38' height='5' rx='2.5' fill='%230b0806'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://miaoda.feishu.cn">
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@400;600;700;900&family=Noto+Sans+SC:wght@300;400;500;700&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<div class="bg-photo" aria-hidden="true"></div>
+<div class="bg-glow" aria-hidden="true"></div>
+<div class="vignette" aria-hidden="true"></div>
+<div class="grain" aria-hidden="true"></div>
+
+<header class="topbar">
+  <a class="brand" href="#top"><i class="dot" aria-hidden="true"></i><span>功德院</span></a>
+  <button class="mute" id="muteBtn" role="switch" aria-checked="false" aria-label="声音开关">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h3l5 4V5L7 9H4z"/><path id="muteWave1" d="M16 9.5c1.2 1.3 1.2 3.7 0 5"/><path id="muteWave2" d="M18.5 7c2.5 2.6 2.5 7.4 0 10"/><path id="muteSlash" d="M4 4l16 16" style="display:none"/></svg>
+    <span id="muteText">有声</span>
+  </button>
+</header>
+
+<main id="top">
+<h1 class="sr-only">功德院 · 电子木鱼，一敲一功德</h1>
+<!-- ===================== 供台 ===================== -->
+<section class="hero">
+  <button class="fish" id="fish" aria-label="敲一下木鱼，功德加一">
+    <span class="halo" aria-hidden="true"></span>
+    <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Smq4bO6uvoPkUFxXP9kcZz5dnmh" alt="供台上的一枚木鱼，旁边斜倚着木槌" width="2048" height="2048">
+  </button>
+
+  <div class="merit">
+    <div class="combo" id="combo">心无旁骛 · 3 连</div>
+    <div class="merit-label">累计功德</div>
+    <div class="merit-num" id="meritNum" aria-live="off">0</div>
+  </div>
+
+  <div class="levels">
+    <span class="lv" id="lvNow">凡夫</span>
+    <div class="bar"><i id="lvFill"></i></div>
+    <span class="lv next" id="lvNext">居士</span>
+  </div>
+  <div class="lv-gap" id="lvGap">距「居士」还差 108 功德</div>
+
+  <div class="hint">轻触木鱼，功德加一<span class="kbd-only"><kbd>空格</kbd>亦可</span></div>
+  <div class="ios-note" id="iosNote">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3h8v4M6 15V6a2 2 0 012-2h1M18 9v9a2 2 0 01-2 2H6"/><path d="M3 21l3-3"/></svg>
+    <span>iPhone 若听不到声响，请关掉侧边静音键</span>
+  </div>
+
+  <div class="controls">
+    <button class="btn" id="autoBtn" aria-pressed="false">自动诵经</button>
+    <button class="btn" id="shareBtn">复制功德</button>
+    <button class="btn" id="jumpBtn">去点灯</button>
+  </div>
+</section>
+
+<!-- ===================== 修行簿 ===================== -->
+<section class="sec board wrap" id="board">
+  <h2>修行簿<span class="num">近七日</span></h2>
+  <div class="stats">
+    <div><b id="stTaps">0</b><span>今日敲击</span></div>
+    <div><b id="stMerit">0</b><span>今日功德</span></div>
+    <div><b id="stCombo">0</b><span>最长连击</span></div>
+  </div>
+  <div class="chart" id="chart" role="img" aria-label="近七日功德柱状图">
+    <div class="chart-grid" aria-hidden="true"><i></i><i></i><i></i></div>
+    <div class="chart-cols" id="chartCols"></div>
+    <div class="chart-empty">今日尚未开张 · 先敲一记</div>
+  </div>
+  <div class="chart-note">每日功德记在本机，换设备不会带走。</div>
+</section>
+
+<!-- ===================== 功德印 ===================== -->
+<section class="sec wrap" id="sealsSec">
+  <h2>功德印<span class="num">八枚</span></h2>
+  <div class="seals" id="seals"></div>
+</section>
+
+<!-- ===================== 心灯 ===================== -->
+<section class="sec wishes wrap" id="wishes">
+  <h2>心灯<span class="num" id="wishCount">0 盏</span></h2>
+  <p class="wish-lead">写下一句心愿，再敲三下木鱼，灯就亮了。</p>
+  <div class="wish-form">
+    <input id="wishInput" type="text" maxlength="24" placeholder="愿……" aria-label="写下你的心愿">
+    <button id="wishBtn">点灯</button>
+  </div>
+  <ul class="wish-list" id="wishList"></ul>
+  <p class="empty-wish" id="wishEmpty">此处还空着，像夜里没点灯的殿。</p>
+</section>
+
+<footer class="foot wrap">
+  <p>此间功德只存于本机，不出门，不上榜。</p>
+  <button class="reset" id="resetBtn">清空修行记录</button>
+</footer>
+</main>
+
+<canvas class="dust" id="dust" aria-hidden="true"></canvas>
+<div class="fx" id="fx" aria-hidden="true"></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="assets/app.js" defer></script>
+</body>
+</html>
